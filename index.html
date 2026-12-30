@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning - Chapter 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#263247}
+header{background:#2457a7;color:white;padding:28px 20px;text-align:center}
+header h1{margin:0 0 8px}
+header p{margin:0}
+main{max-width:850px;margin:25px auto;padding:15px}
+h2{color:#2457a7}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{border:0;border-radius:10px;padding:15px;background:#2457a7;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#173e7c}
+.card{background:white;padding:20px;border-radius:12px;margin-top:15px;box-shadow:0 2px 9px #0001}
+.lesson{line-height:1.7}
+.back{margin-top:20px;background:#68758a}
+.option{display:block;width:100%;margin:8px 0;text-align:left;background:#e8eef8;color:#263247}
+.option:hover{background:#d4e1f5}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:25px;color:#68758a}
+@media(max-width:450px){.menu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>English Learning</h1>
+<p>Chapter IV: Do You Have Any Oranges?</p>
+<p>Learning Module - English Education</p>
+</header>
+
+<main>
+<div id="home">
+<div class="card">
+<h2>Welcome to English Learning!</h2>
+<p>Let's learn English through , Listening, Reading, and Quiz.</p>
+</div>
+<h2>Learning Menu</h2>
+<div class="menu">
+<button onclick="shSpeakingow('speaking')">Speaking</button>
+<button onclick="show('listening')">Listening</button>
+<button onclick="show('reading')">Reading</button>
+<button onclick="show('quiz')">Quiz</button>
+<button onclick="show('videos')">Learning Videos</button>
+<button onclick="show('about')">About</button>
+</div>
+</div>
+
+<div id="content" class="card" hidden></div>
+</main>
+
+<footer>English Learning Module | Chapter IV</footer>
+
+<script>
+const lessons = {
+speaking: `
+<h2>Speaking</h2>
+<h3>At the Fruit Shop</h3>
+<p><b>Shopkeeper:</b> Good morning. Can I help you?</p>
+<p><b>Customer:</b> Yes, I want some apples and oranges.</p>
+<p><b>Shopkeeper:</b> How many apples do you need?</p>
+<p><b>Customer:</b> Two kilograms, please. And five oranges.</p>
+<p><b>Shopkeeper:</b> Here you are.</p>
+<p><b>Customer:</b> Thank you.</p>
+<h3>Vocabulary</h3>
+<p>Apple = Apel | Orange = Jeruk | Price = Harga | Buy = Membeli | Sell = Menjual</p>
+<h3>At the Kitchen Utensils Shop</h3>
+<p><b>Customer:</b> I need six spoons, four forks, and two plates.</p>
+<p><b>Shopkeeper:</b> The total is thirty thousand rupiahs.</p>
+<h3>Panjat Pinang</h3>
+<p>Panjat Pinang is a traditional competition on Independence Day. Participants work together to reach the prizes. Teamwork and cooperation are important.</p>
+`,
+listening: `
+<h2>Listening</h2>
+<p>Listen to the conversation and read the script below.</p>
+<h3>At the Fruit Shop</h3>
+<p>Anna goes to a fruit shop. She buys five oranges and three apples. The total price is thirty thousand rupiahs.</p>
+<h3>At the Kitchen Utensils Shop</h3>
+<p>Rina buys six spoons, four forks, and two plates. She pays forty thousand rupiahs.</p>
+<h3>Going to a Parade</h3>
+<p>People gather to watch a parade on Independence Day. They celebrate together and enjoy the event.</p>
+`,
+reading: `
+<h2>Reading</h2>
+<h3>A Visit to the Fruit Shop</h3>
+<p>Yesterday, I went to the fruit shop with my mother. We bought apples and oranges. The fruits were fresh. We paid the shopkeeper and went home happily.</p>
+<h3>Buying Kitchen Utensils</h3>
+<p>My family needed new kitchen utensils. We went to a shop and bought spoons, forks, and plates. The shopkeeper helped us choose the items.</p>
+<h3>The Panjat Pinang Competition</h3>
+<p>Panjat Pinang is a traditional Indonesian competition held on Independence Day. Participants work together to climb a slippery pole and reach the prizes. This competition teaches teamwork, cooperation, and togetherness.</p>
+`,
+videos: `
+<h2>Learning Videos</h2>
+<p>Use these video topics to support your learning:</p>
+<ul>
+<li><a href="https://www.youtube.com/results?search_query=english+conversation+at+fruit+shop" target="_blank">English Conversation at a Fruit Shop</a></li>
+<li><a href="https://www.youtube.com/results?search_query=english+listening+shopping+conversation" target="_blank">Shopping Listening Practice</a></li>
+<li><a href="https://www.youtube.com/results?search_query=english+reading+practice+for+students" target="_blank">English Reading Practice</a></li>
+</ul>
+`,
+about: `
+<h2>About This Module</h2>
+<p>Title: Do You Have Any Oranges?</p>
+<p>Subject: English Learning</p>
+<p>Contents: Speaking, Listening, Reading, Quiz, and Learning Videos.</p>
+<p>Prepared by: Siti Fatimah Resky</p>
+`
+};
+
+const questions = [
+{q:"What fruit does Anna buy?",o:["Bananas","Oranges and apples","Mangoes"],a:1},
+{q:"How many oranges does Anna buy?",o:["Five","Two","Three"],a:0},
+{q:"What does a spoon mean?",o:["Piring","Garpu","Sendok"],a:2},
+{q:"When is Panjat Pinang usually held?",o:["New Year","Independence Day","Christmas"],a:1},
+{q:"What is important in Panjat Pinang?",o:["Teamwork","Sleeping","Studying alone"],a:0},
+{q:"What does 'price' mean?",o:["Harga","Buah","Toko"],a:0},
+{q:"What does 'buy' mean?",o:["Menjual","Membeli","Membawa"],a:1},
+{q:"What is the plural of apple?",o:["Apples","Applees","Apple"],a:0},
+{q:"What does 'together' mean?",o:["Sendiri","Bersama-sama","Cepat"],a:1},
+{q:"What is a fork used for?",o:["Eating","Writing","Reading"],a:0}
+];
+
+function show(page){
+document.getElementById("home").hidden=true;
+const c=document.getElementById("content");
+c.hidden=false;
+if(page==="quiz"){
+c.innerHTML="<h2>Quiz</h2><p>Choose the correct answer.</p><div id='quizbox'></div><button onclick='checkQuiz()'>Submit Answers</button><p id='result'></p>";
+let html="";
+questions.forEach((q,i)=>{
+html+=<div class="lesson"><b>${i+1}. ${q.q}</b>;
+q.o.forEach((v,j)=>{
+html+=<label style="display:block;margin:8px"><input type="radio" name="q${i}" value="${j}"> ${v}</label>;
+type="radio" name="q${i}" value="${j}"> ${v}</label>`;
+html+="</div><hr>";
+});
+document.getElementById("quizbox").innerHTML=html;
+}else{
+c.innerHTML=lessons[page]+'<button class="back" onclick="goHome()">Back to Menu</button>';
+}
+}
+function checkQuiz(){
+let score=0,answered=0;
+questions.forEach((q,i)=>{
+const chosen=document.querySelector('input[name="q'+i+'"]:checked');
+if(chosen){answered++;if(Number(chosen.value)===q.a)score++;}
+});
+document.getElementById("result").textContent=
+"Your score: "+score+"/"+questions.length+" | Answered: "+answered;
+}
+function goHome(){
+document.getElementById("content").hidden=true;
+document.getElementById("home").hidden=false;
+}
+</script>
+</body>
+</html>
